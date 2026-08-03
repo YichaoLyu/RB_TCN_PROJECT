@@ -35,7 +35,7 @@ tests/          单元测试、集成测试、合成数据 fixtures
 logs/           运行日志（run_id 唯一命名）
 ```
 
-## 快速开始（项目已完成）
+## 完整执行顺序
 
 ```bash
 # 生成合成数据 fixture（确定性，种子 28）
@@ -49,22 +49,18 @@ python scripts/01_download_data.py --config configs/data.yaml
 
 # 构建螺纹钢连续合约基础表（主力/远月递推 + 复权因子 + 辅助匹配）
 python scripts/02_build_continuous.py --config configs/data.yaml
-# 输出：data/interim/rb_continuous.parquet、data/interim/quality_report.json
-```
 
-## 完整执行顺序（Phase 1-6）
-
-```bash
-python scripts/01_download_data.py --config configs/data.yaml
-python scripts/02_build_continuous.py --config configs/data.yaml
+# 基于连续合约数据生成因子与未来五日标签，并按时间划分训练、验证和测试集
 python scripts/03_build_dataset.py --data-config configs/data.yaml \
   --feature-config configs/features.yaml --target-config configs/targets.yaml
+
+# 训练线性基线（0A/0B）、单头TCN（1A/1B）、双头TCN（2A)
 python scripts/04_train_version0.py --models 0A 0B
 python scripts/05_train_fixed_tcn.py --model 1A --seed 28
 python scripts/05_train_fixed_tcn.py --model 1B --seed 28
 python scripts/05_train_fixed_tcn.py --model 2A --seed 28
 
-# Phase 5：Optuna 搜参 -> 人工选 trial -> 多种子训练 -> 集成
+# Optuna 搜参 -> 人工选 trial -> 多种子训练 -> 集成
 python scripts/06_optuna_search.py --model 1A --n-trials 30
 python scripts/07_select_trial.py --study model_1a      # 交互输入 trial 号
 python scripts/08_train_multiseed.py --group 1A
@@ -76,7 +72,7 @@ python scripts/07_select_trial.py --study model_2
 python scripts/08_train_multiseed.py --group 2
 python scripts/09_build_ensembles.py --ensembles 1C 2E
 
-# Phase 6：评价与回测
+# 评价与回测
 python scripts/10_evaluate_models.py --all
 python scripts/11_run_backtest.py --start-date 2025-07-01 --end-date 2026-06-23 \
   --models 0AB 1AB 1C 2A 2B 2E
@@ -125,17 +121,6 @@ python scripts/11_run_backtest.py --start-date 2025-07-01 --end-date 2026-06-23 
 | Optuna categorical 传 list 警告 | optuna 对 list 值 categorical 打印 UserWarning（持久化仍正确），可忽略 |
 | 06 重复执行 | SQLite study 断点续跑：只补跑缺失 trial（completed 数从 study 读取） |
 | 07 重选 trial | 生成带时间戳版本文件，不静默覆盖旧选择（§15.2） |
-
-## 工程默认定义（规格书 §24）
-
-方差标签=未来五日日收益平方和；RankICIR=月度 RankIC 均值/标准差（不年化）；
-1B 的 Optuna objective=验证集对数方差 MSE；优化器=AdamW(weight_decay=0)；
-MZ 回归=实际方差对预测方差水平回归；回测信号 T 日生成、T+1 生效；
-成本/滑点默认 0；波动率 ddof=1；log_var 上下界 [log(1e-8), log(1.0)]；
-辅助品种最长前向填充 5 个螺纹钢交易日。
-**双头模型方差头 bias 初始化 = log(训练集实现方差均值)**（约 −7.2）：GNLL 在
-var=1 上界处梯度恒为正（(y−mu)²≪1），默认初始化会让方差头卡在退化区间
-（coverage=100%、var≡1）；prior 初始化使 log_var 从真实量级起跳（详见 PROGRESS §5.7）。
 
 ## AI使用情况
 
