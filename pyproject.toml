@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rb-tcn"
+version = "0.1.0"
+description = "Rebar futures 5-day return/risk prediction (TCN) and backtest research project"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "pyarrow>=15",
+    "PyYAML>=6.0",
+    "akshare>=1.18",
+    "optuna>=4.0",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "torch>=2.5.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

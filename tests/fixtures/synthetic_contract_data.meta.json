@@ -1,0 +1,31 @@
+{
+  "generator": "rb_tcn.data.synthetic.generate_contract_table",
+  "script": "scripts/make_fixtures.py",
+  "seed": 28,
+  "calendar_start": "2018-05-02",
+  "calendar_end": "2026-06-30",
+  "n_rows": 19850,
+  "n_symbols": 79,
+  "symbols_by_product": {
+    "I": 27,
+    "J": 27,
+    "RB": 25
+  },
+  "source": "synthetic",
+  "generated_at": "2026-08-01T14:22:39",
+  "columns": [
+    "date",
+    "symbol",
+    "product",
+    "contract_year",
+    "contract_month",
+    "open",
+    "high",
+    "low",
+    "close",
+    "settle",
+    "volume",
+    "open_interest",
+    "source"
+  ]
+}

@@ -1,0 +1,21 @@
+# 模型 1A：固定配置单头 TCN 均值模型（规格书 §12.2）
+name: "model_1A"
+model_class: "SingleHeadTCN"
+head: "mean"
+features: "mean_features"
+target: "y_return_5d"
+
+num_channels: [16, 32, 16]
+base_lr: 0.0005
+dropout: 0.23
+seq_len: 20
+
+# 公共训练设置（§12.1）
+batch_size: 64
+kernel_size: 3
+max_epoch: 100
+patience: 15
+loss: "mse"
+optimizer: "adamw"
+weight_decay: 0.0
+early_stop_metric: "valid_mse"

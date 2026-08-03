@@ -1,0 +1,32 @@
+# 数据范围与切分（规格书 §4、§18.1）
+# 原始数据自 2018-05 起（Z-score / 120 日滚动窗口 / 序列样本需要）
+start_date: "2018-05-01"
+end_date: "2026-06-30"
+
+# 数据集切分（包含式边界，按实际交易日截取）
+train: ["2019-07-01", "2024-06-30"]
+validation: ["2024-07-01", "2025-06-30"]
+test: ["2025-07-01", "2026-06-30"]
+
+# 交易日历：以螺纹钢为主日历，辅助品种左连接并前向填充
+calendar_product: "RB"
+forward_fill_auxiliary: true
+max_forward_fill_days: 5
+
+raw_format: "parquet"
+
+# 合约集合（螺纹钢 1/5/10 月，铁矿、焦炭 1/5/9 月）
+products:
+  RB:
+    months: [1, 5, 10]
+    prefix: "RB"
+  I:
+    months: [1, 5, 9]
+    prefix: "I"
+  J:
+    months: [1, 5, 9]
+    prefix: "J"
+
+# 主力/远月初始化合约（首个可用交易日比较成交量，较大者为主力）
+init_contracts:
+  RB: ["RB1905", "RB1910"]

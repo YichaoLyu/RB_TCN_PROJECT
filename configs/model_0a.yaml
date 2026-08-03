@@ -1,0 +1,6 @@
+# 模型 0A：线性均值模型（规格书 §10.1）
+name: "model_0A"
+model_class: "LinearMean"
+features: "mean_features"
+target: "y_return_5d"
+fit_intercept: true

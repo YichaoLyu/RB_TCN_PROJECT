@@ -1,0 +1,32 @@
+# 模型 2A：固定配置双头 TCN（规格书 §13.4）
+name: "model_2A"
+model_class: "DualHeadTCN"
+features: "joint_features"
+
+num_channels: [16, 32, 16]
+base_lr: 0.0005
+decay_factor: 0.1
+dropout: 0.23
+seq_len: 20
+
+# 公共训练设置（§12.1）
+batch_size: 64
+kernel_size: 3
+optimizer: "adamw"
+weight_decay: 0.0
+
+# 两阶段训练（§13.3）
+stage1:
+  loss: "mse"
+  max_epoch: 30
+  lr_multiplier: 1.0        # lr = base_lr * lr_multiplier
+  patience: 5
+  monitor: "valid_mse"
+stage2:
+  loss: "gnll"
+  max_epoch: 70
+  lr_multiplier: "decay_factor"   # lr = base_lr * decay_factor
+  patience: 15
+  monitor: "valid_gnll"
+
+# 阶段切换时必须重置 best_score=+inf、patience 计数与最佳 checkpoint（§13.3）

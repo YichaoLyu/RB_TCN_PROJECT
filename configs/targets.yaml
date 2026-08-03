@@ -1,0 +1,11 @@
+# 标签定义（规格书 §8、§18.2）
+return_horizon: 5
+return_target: "forward_log_return"            # y(t) = log(P_{t+5}^adj / P_t^adj)
+variance_target: "sum_forward_squared_daily_log_returns"  # realized_var_5d = Σ r_{t+i}², i=1..5
+variance_floor: 1.0e-8
+
+# 对数方差输出钳制上下界（默认 log(1e-8) ~ log(1.0)）
+log_var_min: -18.420680743952367
+log_var_max: 0.0
+
+# 标签尾部处理：最后 return_horizon 个交易日无法形成标签，必须删除

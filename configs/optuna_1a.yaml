@@ -1,0 +1,35 @@
+# 模型 1A Optuna 搜参（规格书 §12.4）
+study_name: "model_1a"
+direction: "minimize"
+n_trials: 30
+sampler_seed: 28
+objective: "score"   # score = valid_mse + 0.5 * |valid_mse - train_mse|
+
+# 固定训练设置（搜索中不变）
+base_config: "model_1a"
+batch_size: 64
+kernel_size: 3
+max_epoch: 100
+patience: 15
+loss: "mse"
+trial_seed: 28       # 每个 trial 训练种子固定，不把随机种子作为搜索维度
+
+search_space:
+  num_channels:
+    type: "categorical"
+    choices: [[16, 32], [16, 32, 16], [16, 32, 64], [16, 32, 64, 32]]
+  base_lr:
+    type: "float"
+    low: 0.0001
+    high: 0.001
+    log: true
+  dropout:
+    type: "categorical"
+    choices: [0.1, 0.23, 0.37, 0.5]
+  seq_len:
+    type: "categorical"
+    choices: [10, 20, 30]
+
+# 每个 trial 输出：trial_number, state, best_epoch, train_mse, valid_mse,
+#               valid_rankic, valid_rankicir, score, params
+# 早停 trial 仍为正常完成 trial，必须计算指标并参与排名（§12.4）

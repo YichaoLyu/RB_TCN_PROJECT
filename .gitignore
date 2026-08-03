@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+
+# 测试、覆盖率和工具缓存
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.hypothesis/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# 真实及派生数据
+data/raw/
+data/interim/
+data/processed/
+
+# 模型、预测、评估及日志
+artifacts/
+logs/
+*.log
+
+# 本地数据库
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# 模型权重和本地序列化文件
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.pkl
+*.pickle
+*.joblib
+*.npy
+*.npz
+
+# 本地 AI 和编辑器状态
+.claude/
+.codex/
+.vscode/
+.idea/
+
+# 环境变量和秘密
+.env
+.env.*
+!.env.example
+
+# 本地需求与开发过程记录
+/Original_Requirements.txt
+/PROGRESS.md
+
+# Notebook
+.ipynb_checkpoints/
+
+# 临时文件
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+~$*
+
+# 系统文件
+.DS_Store
+Thumbs.db

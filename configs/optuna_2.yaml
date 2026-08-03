@@ -1,0 +1,36 @@
+# 版本 2 双头 TCN Optuna 搜参（规格书 §13.5）
+study_name: "model_2"
+direction: "minimize"
+n_trials: 50
+sampler_seed: 28
+objective: "score"   # score = valid_gnll + 0.5 * |valid_gnll - train_gnll|
+
+# 固定训练设置（搜索中不变）
+base_config: "model_2a"
+batch_size: 64
+kernel_size: 3
+trial_seed: 28
+
+search_space:
+  num_channels:
+    type: "categorical"
+    choices: [[16, 32], [16, 32, 16], [16, 32, 64], [32, 64, 32], [16, 32, 64, 32]]
+  base_lr:
+    type: "float"
+    low: 0.0001
+    high: 0.001
+    log: true
+  decay_factor:
+    type: "float"
+    low: 0.05
+    high: 0.5
+    log: true
+  dropout:
+    type: "categorical"
+    choices: [0.1, 0.23, 0.37, 0.5]
+  seq_len:
+    type: "categorical"
+    choices: [10, 20, 30]
+
+# 每个 trial 输出：trial_number, state, stage1_best_epoch, stage2_best_epoch,
+#               train_gnll, valid_gnll, valid_rankic, valid_rankicir, score, params

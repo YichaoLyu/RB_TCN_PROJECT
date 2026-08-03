@@ -1,0 +1,8 @@
+# 模型 0B：线性方差模型（规格书 §10.2）
+name: "model_0B"
+model_class: "LinearVar"
+features: "var_features"
+target: "y_log_var_5d"
+fit_intercept: true
+# 输出 var = max(exp(clamp(log_var, log_var_min, log_var_max)), variance_floor)
+# 上下界引用 configs/targets.yaml

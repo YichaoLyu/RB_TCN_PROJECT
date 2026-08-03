@@ -1,0 +1,15 @@
+# 文本文件统一使用 LF，避免 Windows/Linux 间产生整文件换行差异
+* text=auto eol=lf
+
+# 明确标记二进制文件
+*.parquet binary
+*.pt binary
+*.pth binary
+*.ckpt binary
+*.db binary
+*.sqlite binary
+*.sqlite3 binary
+
+# Windows 专用脚本使用 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf

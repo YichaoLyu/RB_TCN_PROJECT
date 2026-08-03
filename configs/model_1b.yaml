@@ -1,0 +1,24 @@
+# 模型 1B：固定配置单头 TCN 方差模型（规格书 §12.3）
+name: "model_1B"
+model_class: "SingleHeadTCN"
+head: "var"
+features: "var_features"
+target: "y_log_var_5d"
+
+num_channels: [16, 32, 16, 16]
+base_lr: 0.0005
+dropout: 0.23
+seq_len: 20
+
+# 公共训练设置（§12.1）
+batch_size: 64
+kernel_size: 3
+max_epoch: 100
+patience: 15
+loss: "mse"
+optimizer: "adamw"
+weight_decay: 0.0
+early_stop_metric: "valid_mse"
+
+# 推理时 log_var -> var 转换与下限
+log_var_bounds: ["targets.log_var_min", "targets.log_var_max"]  # 引用 targets.yaml

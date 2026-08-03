@@ -1,0 +1,11 @@
+# 锁定环境实测版本（2026-08-01 生成）
+# torch 需从 cu121 源安装：pip install torch==2.5.1+cu121 --index-url https://download.pytorch.org/whl/cu121
+akshare==1.18.80
+numpy==2.5.1
+optuna==4.9.0
+pandas==3.0.3
+pyarrow==25.0.0
+PyYAML==6.0.3
+scikit-learn==1.9.0
+scipy==1.18.0
+torch==2.5.1+cu121

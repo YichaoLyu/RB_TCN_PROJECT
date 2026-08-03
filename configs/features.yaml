@@ -1,0 +1,30 @@
+# 因子配置（规格书 §7、§18.1）
+# 特征列表与 src/rb_tcn/constants.py 保持一致；代码以 config 值为准，缺失时回退 constants。
+
+# 动量 / 波动率窗口
+momentum_windows: [5, 20]
+volatility_windows: [5, 20]
+
+# 波动率标准差 ddof（全项目一致，默认 1）
+volatility_ddof: 1
+
+# 虚拟钢厂利润滚动标准差窗口
+rolling_std_window: 120
+rolling_std_min_obs: 120
+
+# 防除零下限
+std_floor: 1.0e-12
+
+mean_features: ["momentum_5", "momentum_20", "term_structure", "basis_momentum", "virtual_steel_margin_adj"]
+var_features: ["volatility_5", "volatility_20", "intraday_range", "term_structure", "virtual_steel_margin_adj"]
+joint_features:
+  [
+    "momentum_5",
+    "momentum_20",
+    "volatility_5",
+    "volatility_20",
+    "intraday_range",
+    "term_structure",
+    "basis_momentum",
+    "virtual_steel_margin_adj",
+  ]

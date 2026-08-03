@@ -1,0 +1,8 @@
+# 回测配置（规格书 §17、§18.3）
+rebalance_every: 5
+position_cap: 2.0
+execution_lag_days: 1        # t 日结算后生成信号，最早 t+1 生效
+annualization_days: 252
+risk_free_rate: 0.0
+transaction_cost_bps: 0.0
+slippage_bps: 0.0
